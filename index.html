@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>README Auto Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <button id="headerResetBtn" class="secondary-btn reset-btn header-reset-btn" type="button">
+        <span class="reset-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.708"></path>
+            <path d="M3 4v4h4"></path>
+          </svg>
+        </span>
+        <span id="headerResetBtnLabel">New Project</span>
+      </button>
+      <p class="eyebrow">AI README STUDIO</p>
+      <h1>Generate cleaner READMEs from real project files.</h1>
+      <p class="hero-text">
+        Upload source files, configs, notes, zip archives, or a public GitHub repository URL. The app extracts project metadata, builds context, and generates a polished README you can review, copy, and download.
+      </p>
+      <button id="heroCta" class="hero-cta" type="button">Generate your README →</button>
+    </header>
+
+    <main>
+      <section id="workspace" class="workspace-section">
+        <section class="panel form-panel">
+          <div class="panel-heading">
+            <h2>Project Input</h2>
+            <p>Upload code, JSON, markdown, zip files, or a GitHub repo. The generator will summarize the project automatically.</p>
+          </div>
+
+          <form id="readmeForm" class="readme-form">
+            <label class="upload-zone" for="projectFiles">
+              <span class="upload-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 16V5"></path>
+                  <path d="M8.5 8.5 12 5l3.5 3.5"></path>
+                  <path d="M20 16.5v1A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5v-1"></path>
+                </svg>
+              </span>
+              <span class="upload-title">Drop files here or click to browse</span>
+              <span class="upload-copy">Supports `.py`, `.js`, `.ts`, `.json`, `.md`, `.txt`, `.html`, `.css`, `.toml`, `.zip`, and similar text-based files.</span>
+              <input id="projectFiles" name="projectFiles" type="file" multiple accept=".py,.js,.jsx,.ts,.tsx,.json,.md,.txt,.html,.css,.toml,.yaml,.yml,.zip">
+            </label>
+
+            <label>
+              GitHub repository URL
+              <input id="githubUrl" name="githubUrl" type="url" placeholder="https://github.com/owner/repository">
+            </label>
+
+            <div class="file-panel">
+              <div class="file-panel-header">
+                <h3>Detected Files</h3>
+                <span id="fileCount" class="file-count">0 files</span>
+              </div>
+              <ul id="fileList" class="file-list">
+                <li class="file-list-empty">
+                  <span class="file-empty-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path>
+                      <path d="M14 3v5h5"></path>
+                    </svg>
+                  </span>
+                  <span>No files uploaded yet</span>
+                </li>
+              </ul>
+            </div>
+
+            <label>
+              Extra project notes
+              <textarea id="projectNotes" name="projectNotes" rows="5" placeholder="Optional: describe the goal, intended users, setup instructions, or anything the files do not explain clearly."></textarea>
+            </label>
+
+            <button id="generateBtn" class="generate-btn" type="submit">
+              <span id="generateSpinner" class="button-spinner" aria-hidden="true"></span>
+              <span id="generateBtnLabel">Generate README</span>
+            </button>
+          </form>
+        </section>
+
+        <section class="panel preview-panel">
+          <div class="panel-heading">
+            <h2>Project Context</h2>
+            <p>Key metadata extracted from your files before generation.</p>
+          </div>
+
+          <div id="contextChips" class="context-chips">
+            <span class="context-chip"><strong>Project</strong><span>—</span></span>
+            <span class="context-chip"><strong>Tech Stack</strong><span>—</span></span>
+            <span class="context-chip"><strong>Files</strong><span>—</span></span>
+          </div>
+
+          <div class="panel-heading preview-heading">
+            <h2>Markdown Preview</h2>
+            <p>A rendered preview of the generated README.</p>
+          </div>
+          <article id="output" class="output-rendered markdown-body"></article>
+        </section>
+      </section>
+    </main>
+
+    <footer id="downloadBar" class="download-bar is-hidden">
+      <div class="download-copy">
+        <p class="card-label">README Output</p>
+        <p id="statusMessage" class="status-message">Upload files to begin.</p>
+      </div>
+      <div class="download-actions">
+        <button id="outputResetBtn" class="secondary-btn reset-btn" type="button">
+          <span class="reset-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 3-6.708"></path>
+              <path d="M3 4v4h4"></path>
+            </svg>
+          </span>
+          <span id="outputResetBtnLabel">Start New Project</span>
+        </button>
+        <button id="copyBtn" class="secondary-btn" type="button">Copy Markdown</button>
+        <button id="downloadBtn" class="primary-btn" type="button">Download README.md</button>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
